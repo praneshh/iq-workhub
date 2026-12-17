@@ -87,4 +87,3 @@ npm run build
 ```
 
 See `WorkHub-POC-Proposal-v6.docx` for the proposal. No corporate connection has been verified from this development environment. An LLM is optional and not required for the demonstration.
-

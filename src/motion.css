@@ -1,0 +1,31 @@
+/* Motion follows the user's system accessibility preference. */
+.view-stage{animation:stage-in .28s ease-out}
+@keyframes stage-in{from{transform:translateY(5px)}to{transform:translateY(0)}}
+.welcome{isolation:isolate}
+.welcome:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 88% 10%,#37bafa26,transparent 43%);animation:glow-drift 9s ease-in-out infinite alternate}
+.welcome:after{animation:orbit 18s linear infinite}
+@keyframes glow-drift{to{transform:translateX(-6%);opacity:.65}}
+@keyframes orbit{to{transform:rotate(360deg) scale(1.08)}}
+nav button,.metric,.card,.searchbox,.record,.action,.guard-callout button,.searchbox button,.link,.mobile-nav button{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .22s ease,border-color .22s ease,color .22s ease}
+nav button:hover{transform:translateX(3px)}
+nav button.selected{animation:nav-in .3s ease-out}
+@keyframes nav-in{from{box-shadow:inset 0 0 #42d1ff}to{box-shadow:inset 3px 0 #42d1ff}}
+.metric:hover{transform:translateY(-5px);border-color:#90caff;box-shadow:0 12px 25px #146ac122}
+.metric:active,.action:active,.searchbox button:active,.guard-callout button:active{transform:scale(.97)}
+.metric-icon,.source,.guard-icon{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.metric:hover .metric-icon,.record:hover .source{transform:scale(1.12) rotate(-5deg)}
+.record:hover{transform:translateX(3px);border-radius:8px}
+.searchbox:focus-within{border-color:#35a6ec;box-shadow:0 0 0 4px #2ba9ee20,0 8px 24px #146ac118}
+.searchbox button:hover,.guard-callout button:hover,.action:hover{transform:translateY(-2px);box-shadow:0 5px 12px #0864c944}
+.link:hover{transform:translateX(3px)}
+.barwrap>div{transform-origin:bottom;animation:bar-rise .75s cubic-bezier(.18,.75,.25,1) both;transition:filter .2s,transform .2s}
+.barwrap:nth-child(2)>div{animation-delay:.04s}.barwrap:nth-child(3)>div{animation-delay:.08s}.barwrap:nth-child(4)>div{animation-delay:.12s}.barwrap:nth-child(5)>div{animation-delay:.16s}.barwrap:nth-child(6)>div{animation-delay:.2s}.barwrap:nth-child(7)>div{animation-delay:.24s}.barwrap:nth-child(8)>div{animation-delay:.28s}.barwrap:nth-child(9)>div{animation-delay:.32s}
+.barwrap:hover>div{filter:brightness(1.12)}
+@keyframes bar-rise{from{transform:scaleY(0);opacity:.3}to{transform:scaleY(1);opacity:1}}
+.dot{animation:status-glow 3s ease-in-out infinite}
+@keyframes status-glow{50%{box-shadow:0 0 0 5px #24c8b024}}
+.overlay{animation:fade-in .18s ease-out}.dialog{animation:dialog-in .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes dialog-in{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.toast{animation:dialog-in .25s ease-out}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
