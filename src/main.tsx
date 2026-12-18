@@ -6,6 +6,7 @@ import SourceControl from './SourceControl';
 import AssistantWorkspace from './AssistantWorkspace';
 import OwnershipSheet from './OwnershipSheet';
 import WebsiteWorkspace from './WebsiteWorkspace';
+import Delivery from './Delivery';
 import {Sparkles, Sheet} from 'lucide-react';
 import type {Claim, RecordItem} from './types';
 import './theme.css';
@@ -55,7 +56,7 @@ function App(){
  <section className="guard-callout"><span className="guard-icon"><ShieldCheck size={25}/></span><div><div className="eyeline">TEAM COORDINATION</div><h2>Change Guard</h2><p>Check ownership before updating a branch or UAT resource.</p></div><button onClick={()=>setView('Change Guard')}>Open workspace <ArrowRight size={16}/></button></section></>}
  {view==='Assistant'&&<AssistantWorkspace initialQuestion={assistantQuestion}/>}
  {view==='Website projects'&&<WebsiteWorkspace ask={q=>{setAssistantQuestion(q);setView('Assistant')}}/>}
- {view==='Ownership sheet'&&<OwnershipSheet/>}
+ {view==='Ownership sheet'&&<><Delivery/><details><summary>Legacy sample ownership matrix</summary><OwnershipSheet/></details></>}
  {view==='Source control'&&<SourceControl/>}
  {view==='My work'&&<><Title label="PERSONAL QUEUE" title="My work" desc="Review delivery records across connected systems."/><section className="card">{rows(records)}</section></>}
  {view==='Change Guard'&&<><Title label="TEAM COORDINATION" title="Change Guard" desc="Reserve resources and check ownership before making changes."/><div className="guard-callout"><span className="guard-icon"><ShieldCheck size={24}/></span><div><h2>Shared resource claims</h2><p>{online?'Local claim service connected':'Claim service unavailable'}</p></div><button onClick={()=>setModal(true)}><Plus size={16}/> Claim work</button></div><div className="dashboard-grid"><section className="card"><div className="card-head"><h2>Active claims</h2><button className="link" onClick={refresh}><RefreshCw size={15}/> Refresh</button></div>{claims.length?claims.map(c=><div className="claim-row" key={c.id}><div><b>{c.resource}</b><small>{c.owner} · {c.ticket||'No ticket'}</small></div><div className="claim-actions"><button className="link" onClick={()=>renew(c.id)}>Extend</button><button className="link" onClick={()=>release(c.id)}>Release</button></div></div>):<p>No active claims. Claim a resource to get started.</p>}</section><section className="card"><h2>Check a resource</h2><p>Enter the same resource key used by the team.</p><input className="field" value={check} onChange={e=>{setCheck(e.target.value);setChecked('')}} placeholder="uat:customer-insights-api"/><button className="action" onClick={checkResource}>Check ownership</button>{checked&&<p className="answer">{checked}</p>}</section></div></>}

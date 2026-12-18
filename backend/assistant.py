@@ -88,6 +88,10 @@ def summarize(question, records):
 
 @router.post("/ask")
 def ask(data: Question):
+    from backend.delivery import answer_delivery
+    delivery_answer = answer_delivery(data.question)
+    if delivery_answer:
+        return delivery_answer
     from backend.connectors import live_mode, retrieve_live
     live = live_mode()
     records, warnings = retrieve_live(data.question) if live else (retrieve(data.question), [])

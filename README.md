@@ -86,4 +86,14 @@ npm run build
 .\.venv\Scripts\python.exe -m unittest discover -s backend -t . -v
 ```
 
-See `WorkHub-POC-Proposal-v6.docx` for the proposal. No corporate connection has been verified from this development environment. An LLM is optional and not required for the demonstration.
+See [POC.md](POC.md) for the updated proposal with flowcharts, or `WorkHub-POC-Proposal-v7.docx` for Word. No corporate connection has been verified from this development environment. An LLM is optional and not required for the demonstration.
+
+## Delivery coordination
+
+Open **Ownership sheet** for the new delivery workspace. Shared reservations use the same backend as Change Guard and refresh every 15 seconds. Enter a client/component key, owner and ticket. Duplicate reservations are rejected; extend or release them in Change Guard. Separate laptop backends do not synchronize.
+
+The GitLab overlap form accepts a configured project, base branch and two to eight comma-separated branches. Configure `GITLAB_API_URL`, `GITLAB_TOKEN` and `GITLAB_REPOS` in `.env`. It compares fixed commit snapshots, including renamed paths, and reports incomplete diff flags. It does not inspect UAT files or prove the absence of deployment conflicts.
+
+Release records store a full commit, package ID and file manifest. Enter your name and evidence before progressing through UAT, QA, CAB and production. Three manual confirmations of the approved package complete a release. Changed artifacts require a new record and fresh approval. Data persists in ignored `delivery.sqlite`; reservations remain in `workhub.sqlite`. Actor names are self-reported. Actual team hosting still requires authentication and authorization before exposing this service.
+
+Assistant examples: “Show all release records”, “Show ownership reservations”, “Show CAB status”, “Can I proceed with deployment?”. Workspace answers cite stored records without an LLM. Use the comparison form for live branch overlap checks.

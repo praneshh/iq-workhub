@@ -16,6 +16,8 @@ TTL_MS = 7_200_000
 app = FastAPI(title="IQ WorkHub API", version="2.1.0")
 app.include_router(source_control_router)
 app.include_router(assistant_router)
+from backend.delivery import router as delivery_router
+app.include_router(delivery_router)
 
 
 def now():
